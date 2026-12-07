@@ -45,6 +45,17 @@ typedef struct {
     StatusTransaksi status;
 } Transaksi;
 
+// Kumpulan fungsi "tampilkan"
+void tampilkan_menu(const Menu daftar_menu[], int jumlah_menu);
+void tampilkan_keranjang(const DetailPesanan keranjang[], int jumlah_keranjang);
+
+// IO File .csv
+baca_menu(Menu daftar_menu[], int *jumlah_menu);
+perbaharui_menu(const Menu daftar_menu[], int jumlah_menu);
+simpan_transaksi(const Transaksi *t);
+simpan_detail_pesanan(const Transaksi *t);
+cetak_struk(const Transaksi *t);
+
 int main (void) {
 
     return 0;
