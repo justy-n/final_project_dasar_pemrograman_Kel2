@@ -1,7 +1,7 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <math.h>
-# define MAX_MENU 50 // Banyak menu yang dapat ditampilkan sekaligus;
+# define MAX_MENU 20 // Banyak menu yang dapat ditampilkan sekaligus;
 # define MAX_ITEM_PESANAN 20 // Banyak menu yang dapat dipesan sekaligus.
 # define MAX_TRANSAKSI 500 // Banyak transaksi yang dapat disimpan sekaligus dalam riwayat.
 # define MAX_STRING_KODE_MENU 4 // Kode menu terdiri atas 3 karakter: satu alfabet, dua angka.
