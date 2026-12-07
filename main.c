@@ -62,11 +62,11 @@ int cari_menu_nama(const Menu daftar_menu[], int jumlah_menu, const char nama_ta
 double hitung_total_rekursif(const DetailPesanan keranjang[], int jumlah_item);
 
 // IO File .csv
-baca_menu(Menu daftar_menu[], int *jumlah_menu);
-perbaharui_menu(const Menu daftar_menu[], int jumlah_menu);
-simpan_transaksi(const Transaksi *t);
-simpan_detail_pesanan(const Transaksi *t);
-cetak_struk(const Transaksi *t);
+int baca_menu(Menu daftar_menu[], int *jumlah_menu);
+int perbaharui_menu(const Menu daftar_menu[], int jumlah_menu);
+int simpan_transaksi(const Transaksi *t);
+int simpan_detail_pesanan(const Transaksi *t);
+int cetak_struk(const Transaksi *t);
 
 // Baca string, pembersihan input, buat teks untuk enum, dan buat kode transaksi
 int baca_string(char teks[], int kapasitas);
@@ -78,4 +78,46 @@ buat_id_transaksi(int total_riwayat_transaksi, char id_output[]);
 int main (void) {
 
     return 0;
+}
+
+baca_menu(Menu daftar_menu[], int *jumlah_menu) {
+    if (daftar_menu == NULL || jumlah_menu == NULL) {
+        printf("Pointer NULL.\n");
+        return 0;
+    }
+
+    *jumlah_menu = 0;
+
+    FILE *fp = fopen("menu.csv", "r");
+    if (fp == NULL) {
+        printf("File menu.csv tidak ada.");
+        return 0;
+    }
+
+    char buffer_header[8]; // Header CSV: kode_menu,nama_menu,kategori,harga,stok
+    if (fgets(buffer_header, sizeof(buffer_header), fp) == NULL) {
+        printf("Berkas 'menu.csv" kosong.\n");
+        fclose(fp);
+        return 0;
+    }
+ 
+    int counter = 0;
+    int temp_kategori;
+    while (counter < MAX_MENU &&
+            fscanf(fp, " %3[^,],%49[^,],%d,%lf,%d\n",
+                daftar_menu[counter].kode_menu,
+                daftar_menu[counter].nama_menu,
+                &temp_kategori,
+                &daftar_menu[counter].harga,
+                &daftar_menu[counter].stok) == 5
+            ) {
+        daftar_menu[counter].kategori = (KategoriMenu) temp_kategori;
+        counter++;    
+    }
+
+    *jumlah_menu = counter;
+    fclose(fp);
+
+    printf("Berhasil memuat %d entri menu dari file 'menu.csv'.\n", counter);
+    return 1;
 }
