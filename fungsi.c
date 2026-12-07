@@ -390,3 +390,48 @@ int proses_pembayaran(Menu daftar_menu[], int jumlah_menu, DetailPesanan keranja
 
     return 1;
 }
+void urutkan_menu_harga(Menu daftar_menu[], int jumlah_menu, int mode_urut) {
+    if (daftar_menu == NULL) {
+        printf("Pointer NULL.\n");
+        return;
+    }
+
+    if (jumlah_menu <= 1) {
+        return;
+    }
+
+    if (mode_urut != 1 && mode_urut != 2) {
+        printf("Mode pengurutan tidak valid.\n");
+        return;
+    }
+
+    for (int i = 0; i < jumlah_menu - 1; i++) {
+        for (int j = 0; j < jumlah_menu - 1 - i; i++) {
+            int perlu_tukar = 0;
+
+            if (mode_urut == 1) {
+                if (daftar_menu[j].harga > daftar_menu[j + 1].harga) {
+                    perlu_tukar = 1;
+                }
+            }
+
+            else if (mode_urut == 2) {
+                if (daftar_menu[j].harga < daftar_menu[j + 1].harga) {
+                    perlu_tukar = 1;
+                }
+            }
+
+            if (perlu_tukar) {
+                Menu temp = daftar_menu[j];
+                daftar_menu[j] = daftar_menu[j + 1];
+                daftar_menu[j + 1] = temp;
+            }
+        }
+    }
+
+    if (mode_urut == 1) {
+        printf("Menu berhasil diurutkan dari harga termurah -> termahal.\n");
+    } else {
+        printf("Menu berhasil diurutkan dari harga termahal -> termurah.\n");
+    }
+}
