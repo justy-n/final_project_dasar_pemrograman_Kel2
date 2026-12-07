@@ -238,7 +238,7 @@ void tampilkan_keranjang(const DetailPesanan keranjang[], int jumlah_keranjang) 
 }
 int tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan keranjang[], int *jumlah_keranjang, const char kode_menu[], int porsi) {
     if (daftar_menu == NULL || keranjang == NULL || jumlah_keranjang == NULL || kode_menu == NULL) {
-        printf("Parameter tidak valid.\n");
+        printf("Pointer NULL.\n");
         return 0;
     }
 
@@ -301,6 +301,92 @@ int tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan
     }
     
     printf("Berhasil menambahkan %d porsi '%s'.\n", porsi, daftar_menu[idx_menu].nama_menu);
+
+    return 1;
+}
+int proses_pembayaran(Menu daftar_menu[], int jumlah_menu, DetailPesanan keranjang[], int jumlah_keranjang, Transaksi *t, int *total_riwayat_transaksi) {
+    if (daftar_menu == NULL || keranjang == NULL || t == NULL || total_riwayat_transaksi == NULL) {
+        printf("Pointer NULL.\n");
+        return 0;
+    }
+
+    if (jumlah_keranjang <= 0) {
+        printf("Keranjang masih kosong.\n");
+        return 0;
+    }
+
+    if (*total_riwayat_transaksi >= MAX_TRANSAKSI) {
+        printf("Kapasitas riwayat transaksi sudah penuh (%d).\n", MAX_TRANSAKSI);
+        return 0;
+    }
+
+    tampilkan_keranjang(keranjang, jumlah_keranjang);
+    double total_tagihan = hitung_total_rekursif(keranjang, jumlah_keranjang);
+
+    t->jumlah_item = jumlah_keranjang;
+    for (int i = 0; i < jumlah_keranjang; i++) {
+        t->items[i] = keranjang[i];
+    }
+    t->total_bayar = total_tagihan;
+    t->uang_dibayar = 0.0;
+    t->uang_kembali = 0.0;
+    t->status = BELUM_LUNAS;
+
+    printf("\nMasukkan nama pelanggan: ");
+    if (!baca_string(t->nama_pelanggan, MAX_STRING_TEKS)) {
+        printf("Input nama pelanggan tidak valid.\n");
+        t->status = BATAL;
+        return 0;
+    }
+
+    double bayar = 0.0;
+    do {
+        printf("Total Tagihan : Rp%.0f\n", t->total_bayar);
+        printf("Masukkan uang tunai (0 untuk batal): Rp");
+        
+        if (scanf("%lf", &bayar) != 1) {
+            printf("Input harus berupa angka.\n");
+            bersihkan_input();
+            bayar = -1.0;
+            continue;
+        }
+        bersihkan_input();
+
+        if (bayar == 0) {
+            printf("Pembayaran dibatalkan.\n");
+            t->status = BATAL;
+            return 0;
+        }
+
+        if (bayar < t->total_bayar) {
+            printf("Uang tunai kurang Rp%.0f!\n\n",
+                   t->total_bayar - bayar);
+        }
+    } while (bayar < t->total_bayar);
+
+    t->uang_dibayar = bayar;
+    t->uang_kembali = bayar - t->total_bayar;
+    t->status = LUNAS;
+
+    (*total_riwayat_transaksi)++;
+    buat_id_transaksi(*total_riwayat_transaksi, t->id_transaksi);
+
+    for (int i = 0; i < jumlah_keranjang; i++) {
+        int idx_menu = cari_menu_kode(daftar_menu, jumlah_menu, keranjang[i].kode_menu);
+        if (idx_menu != -1) {
+            daftar_menu[idx_menu].stok -= keranjang[i].jumlah_porsi;
+        }
+    }
+
+    printf("\n===================================================\n");
+    printf("              PEMBAYARAN BERHASIL                  \n");
+    printf("===================================================\n");
+    printf(" ID Transaksi : %s\n", t->id_transaksi);
+    printf(" Pelanggan    : %s\n", t->nama_pelanggan);
+    printf(" Total Bayar  : Rp%.0f\n", t->total_bayar);
+    printf(" Uang Tunai   : Rp%.0f\n", t->uang_dibayar);
+    printf(" Kembalian    : Rp%.0f\n", t->uang_kembali);
+    printf("===================================================\n");
 
     return 1;
 }
