@@ -236,3 +236,71 @@ void tampilkan_keranjang(const DetailPesanan keranjang[], int jumlah_keranjang) 
     printf(" Total Biaya Belanja : Rp%.0f\n", total_biaya);
     printf("===================================================================\n");
 }
+int tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan keranjang[], int *jumlah_keranjang, const char kode_menu[], int porsi) {
+    if (daftar_menu == NULL || keranjang == NULL || jumlah_keranjang == NULL || kode_menu == NULL) {
+        printf("Parameter tidak valid.\n");
+        return 0;
+    }
+
+    if (porsi <= 0) {
+        printf("Jumlah porsi harus lebih dari 0.\n");
+        return 0;
+    }
+
+    if (jumlah_menu <= 0) {
+        printf("Menu masih kosong.\n");
+        return 0;
+    }
+
+    int idx_menu = -1;
+    for (int i = 0; i < jumlah_menu; i++) {
+        if (strcmp(daftar_menu[i].kode_menu, kode_menu) == 0) {
+            idx_menu = i;
+            break;
+        }
+    }
+
+    if (idx_menu == -1) {
+        printf("Menu tidak ditemukan.\n", kode_menu);
+        return 0;
+    }
+
+    int idx_keranjang = -1;
+    for (int i = 0; i < *jumlah_keranjang; i++) {
+        if (strcmp(keranjang[i].kode_menu, kode_menu) == 0) {
+            idx_keranjang = i;
+            break;
+        }
+    }
+
+    int porsi_total_diminta = porsi;
+    if (idx_keranjang != -1) {
+        porsi_total_diminta += keranjang[idx_keranjang].jumlah_porsi;
+    }
+
+    if (porsi_total_diminta > daftar_menu[idx_menu].stok) {
+        printf("Stok tidak cukup! Sisa stok '%s': %d porsi.\n",
+                daftar_menu[idx_menu].nama_menu, 
+                daftar_menu[idx_menu].stok);
+        return 0;
+    }
+
+    if (idx_keranjang != -1) {
+        keranjang[idx_keranjang].jumlah_porsi += porsi;
+        keranjang[idx_keranjang].subtotal = keranjang[idx_keranjang].jumlah_porsi * daftar_menu[idx_menu].harga;
+    }
+
+    else {
+        int pos = *jumlah_keranjang;
+        strcpy(keranjang[pos].kode_menu, daftar_menu[idx_menu].kode_menu);
+        strcpy(keranjang[pos].nama_menu, daftar_menu[idx_menu].nama_menu);
+        keranjang[pos].jumlah_porsi = porsi;
+        keranjang[pos].subtotal = porsi * daftar_menu[idx_menu].harga;
+
+        (*jumlah_keranjang)++;
+    }
+    
+    printf("Berhasil menambahkan %d porsi '%s'.\n", porsi, daftar_menu[idx_menu].nama_menu);
+
+    return 1;
+}
