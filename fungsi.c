@@ -176,3 +176,63 @@ int cetak_struk(const Transaksi *t) {
     printf("Bukti pembayaran berhasil dicetak sebagai file 'nota_pembayaran.txt'.\n");
     return 1;
 }
+void tampilkan_menu(const Menu daftar_menu[], int jumlah_menu) {
+    if (daftar_menu == NULL || jumlah_menu <= 0) {
+        printf("Pointer atau jumlah menu tidak valid.\n");
+        return 0;
+    }
+
+    printf("===================================================================\n");
+    printf("                           MENU WARTEG                             \n");
+    printf("===================================================================\n");
+    printf("%-3s %-6s %-22s %-12s %-12s %-6s\n", "No", "Kode", "Nama Menu", "Kategori", "Harga", "Stok");
+    printf("-------------------------------------------------------------------\n");
+
+    for (int i = 0; i < jumlah_menu; i++) {
+        printf("%-3d %-6s %-22s %-12s Rp%-10.0f %-6d\n",
+            i + 1,
+            daftar_menu[i].kode_menu,
+            daftar_menu[i].nama_menu,
+            daftar_menu[i].kategori,
+            daftar_menu[i].harga,
+            daftar_menu[i].stok
+        );
+    }
+
+    printf("-------------------------------------------------------------------\n");
+    printf("Total Menu Tersedia: %d Item\n", jumlah_menu);
+    printf("===================================================================\n");
+
+    return 1;
+}
+void tampilkan_keranjang(const DetailPesanan keranjang[], int jumlah_keranjang) {
+    if (keranjang == NULL || jumlah_keranjang <= 0) {
+        printf("Pointer atau jumlah keranjang tidak valid.\n");
+        return 0;
+    }
+
+    double total_biaya = 0.0;
+
+    printf("\n===================================================================\n");
+    printf("                          KERANJANG BELANJA                        \n");
+    printf("===================================================================\n");
+    printf("%-3s %-6s %-22s %-8s %-12s\n", "No", "Kode", "Nama Menu", "Porsi", "Subtotal");
+    printf("-------------------------------------------------------------------\n");
+
+    for (int i = 0; i < jumlah_keranjang; i++) {
+        printf("%-3d %-6s %-22s %-8d Rp%-12.0f\n",
+            i + 1,
+            keranjang[i].kode_menu,
+            keranjang[i].nama_menu,
+            keranjang[i].jumlah_porsi,
+            keranjang[i].subtotal
+        );
+
+        total_biaya += keranjang[i].subtotal;
+    }
+
+    printf("-------------------------------------------------------------------\n");
+    printf(" Total Jenis Pesanan : %d Item\n", jumlah_keranjang);
+    printf(" Total Biaya Belanja : Rp%.0f\n", total_biaya);
+    printf("===================================================================\n");
+}
