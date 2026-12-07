@@ -25,9 +25,6 @@ pembayaran.
 
 # STRUKTUR PROYEK
 - main.c                 : TBD
-- detail_pesanan.csv     : TBD
-- menu.csv               : TBD
-- riwayat_transaksi.csv  : TBD
 - README.md              : deskripsi proyek
 
 # INSTRUKSI PENGGUNAAN
