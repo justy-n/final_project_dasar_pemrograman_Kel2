@@ -7,6 +7,7 @@
 # define MAX_STRING_KODE_TRANSAKSI 5 // Kode transaksi, terdiri atas 4 karakter: T-XXX, X yakni angka.
 # define MAX_STRING_TEKS 50 // Maksimum teks untuk nama pelanggan, nama kategori, dan nama menu.
 
+// KOLEKSI TYPEDEF ENUM & STRUCT
 typedef enum {
     MAKANAN = 1,
     MINUMAN,
@@ -45,6 +46,7 @@ typedef struct {
     StatusTransaksi status;
 } Transaksi;
 
+// PROTOTIPE FUNGSI
 // Kumpulan fungsi "tampilkan"
 void tampilkan_menu(const Menu daftar_menu[], int jumlah_menu);
 void tampilkan_keranjang(const DetailPesanan keranjang[], int jumlah_keranjang);
@@ -73,13 +75,15 @@ int baca_string(char teks[], int kapasitas);
 void bersihkan_input(void);
 const char *buat_teks_kategori(KategoriMenu kat);
 const char *buat_teks_status(StatusTransaksi stat);
-buat_id_transaksi(int total_riwayat_transaksi, char id_output[]);
+void buat_id_transaksi(int total_riwayat_transaksi, char id_output[]);
 
+// FRANKFURT AM MAIN
 int main (void) {
 
     return 0;
 }
 
+// FUNGSI-FUNGSI 
 baca_menu(Menu daftar_menu[], int *jumlah_menu) {
     if (daftar_menu == NULL || jumlah_menu == NULL) {
         printf("Pointer NULL.\n");
@@ -90,13 +94,13 @@ baca_menu(Menu daftar_menu[], int *jumlah_menu) {
 
     FILE *fp = fopen("menu.csv", "r");
     if (fp == NULL) {
-        printf("File menu.csv tidak ada.");
+        printf("File 'menu.csv' tidak ada.");
         return 0;
     }
 
     char buffer_header[8]; // Header CSV: kode_menu,nama_menu,kategori,harga,stok
     if (fgets(buffer_header, sizeof(buffer_header), fp) == NULL) {
-        printf("Berkas 'menu.csv" kosong.\n");
+        printf("Berkas 'menu.csv' kosong.\n");
         fclose(fp);
         return 0;
     }
@@ -119,5 +123,33 @@ baca_menu(Menu daftar_menu[], int *jumlah_menu) {
     fclose(fp);
 
     printf("Berhasil memuat %d entri menu dari file 'menu.csv'.\n", counter);
+    return 1;
+}
+perbaharui_menu(const Menu daftar_menu[], int jumlah_menu) {
+    if (daftar_menu == NULL || jumlah_menu <= 0) {
+        printf("Pointer atau jumlah menu tidak valid.\n");
+        return 0;
+    }
+
+    FILE *fp = fopen("menu.csv", "w");
+    if (fp == NULL) {
+        printf("File 'menu.csv' tidak ada.");
+        return 0;
+    }
+
+    fprintf("fp", "kode_menu,nama_menu,kategori,harga,stok\n");
+
+    for (int i = 0; i < jumlah_menu; i++) {
+        fprintf(fp, "%s,%s,%d,%.2f,%d\n", 
+            daftar_menu[i].kode_menu,
+            daftar_menu[i].nama_menu,
+            daftar_menu[i].kategori,
+            daftar_menu[i].harga,
+            daftar_menu[i].stok
+        );
+    }
+
+    fclose(fp);
+    printf("File 'menu.csv' berhasil diperbarui.\n");
     return 1;
 }
