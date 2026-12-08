@@ -1,6 +1,7 @@
 # include <stdio.h>
 # include <string.h>
-# include <enums_structs.h>
+
+# include "fungsi.h"
 
 /* Fungsi I/O untuk File */
 int baca_menu(Menu daftar_menu[], int *jumlah_menu) {
@@ -542,6 +543,11 @@ int baca_string(char teks[], int kapasitas) {
     }
 
     return 1;
+}
+int baca_angka(int *input) {
+    int hasil = scanf("%d", &input);
+    bersihkan_input();
+    return hasil; 
 }
 const char *buat_teks_kategori(KategoriMenu kat) {
     switch(kat) {
