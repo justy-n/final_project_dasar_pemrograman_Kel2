@@ -455,10 +455,18 @@ int cari_menu_kode(const Menu daftar_menu[], int jumlah_menu, const char kode_ta
         return -1; 
     }
 
-    char kode_hkapital[strlen(kode_target)];
-    for (int i = 0; kode_target[i] != '\0'; i++) {
-        kode_hkapital[i] = toupper(kode_target[i]);
+    if (strlen(kode_target) >= MAX_STRING_KODE_MENU) {
+        return -1;
     }
+    
+    int i = 0;
+    char kode_hkapital[MAX_STRING_KODE_MENU];
+    while (kode_target[i] != '\0') {
+        kode_hkapital[i] = toupper(kode_target[i]);
+        i++;
+    }
+
+    kode_hkapital[i] = '\0';
 
     int indeks = 0;
     for (indeks; indeks < jumlah_menu; indeks++) {
@@ -475,10 +483,13 @@ int cari_menu_nama(const Menu daftar_menu[], int jumlah_menu, const char nama_ta
         return -1;
     }
     
-    char nama_hkecil[MAX_STRING_TEKS];
+    if (strlen(nama_target) >= MAX_STRING_TEKS) {
+        return -1;
+    }
 
     int i = 0;
-    while (nama_target[i] != '\0' && i < MAX_STRING_TEKS - 1) {
+    char nama_hkecil[MAX_STRING_TEKS];
+    while (nama_target[i] != '\0') {
         nama_hkecil[i] = tolower(nama_target[i]);
         i++;
     }
