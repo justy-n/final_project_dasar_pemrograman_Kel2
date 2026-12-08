@@ -559,6 +559,24 @@ const char *buat_teks_status(StatusTransaksi stat) {
         default: return "N/A";
     }
 }
+int hitung_riwayat_transaksi(void) {
+    FILE *fp = fopen("data/transaksi.csv", "r");
+
+    if (fp == NULL) {
+        printf("File 'transaksi.csv' tidak ada atau tidak bisa dibaca.\n");
+        return 0;
+    }
+
+    char baris[200];
+    int jumlah = 0;
+    while ((fgets(baris, sizeof(baris), fp)) != NULL) {
+        if (baris[0] != '\0' && baris[0] != '\r') {
+            jumlah++;
+        }
+    }
+
+    return jumlah;
+}
 void buat_id_transaksi(int total_riwayat_transaksi, char id_output[]) {
     if (id_output == NULL) {
         return;
