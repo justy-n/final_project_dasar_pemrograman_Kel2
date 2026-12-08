@@ -382,7 +382,8 @@ int proses_pembayaran(Menu daftar_menu[], int jumlah_menu, DetailPesanan keranja
         }
     }
 
-    printf("\n===================================================\n");
+    printf("\n");
+    printf("===================================================\n");
     printf("              PEMBAYARAN BERHASIL                  \n");
     printf("===================================================\n");
     printf(" ID Transaksi : %s\n", t->id_transaksi);

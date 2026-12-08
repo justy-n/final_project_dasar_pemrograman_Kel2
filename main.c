@@ -32,3 +32,20 @@ int main (void) {
     return 0;
 }
 
+void tampilkan_menu_utama(void) {
+    printf(
+        "\n"
+        "===================================================\n"
+        "              SISTEM PEMESANAN WARTEG              \n"
+        "===================================================\n"
+        "1. Lihat menu\n"
+        "2. Urutkan menu berdasarkan harga\n"
+        "3. Cari menu berdasarkan nama\n"
+        "4. Cari menu berdasarkan kode\n"
+        "5. Lihat keranjang\n"
+        "6. Kosongkan keranjang\n"
+        "7. Bayar pesanan\n"
+        "0. Keluar\n"
+        "===================================================\n"
+    );
+}
