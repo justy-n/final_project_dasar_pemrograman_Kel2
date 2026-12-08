@@ -308,6 +308,15 @@ int tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan
 
     return 1;
 }
+int ada_di_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan keranjang[], int jumlah_keranjang, const char kode[]) {
+    for (int i = 0; i < jumlah_keranjang; i++) {
+        if ((strcmp(keranjang[i].kode_menu, kode)) == 0) {
+            return 1;
+        }
+    }
+
+    return 0;
+}
 int proses_pembayaran(Menu daftar_menu[], int jumlah_menu, DetailPesanan keranjang[], int jumlah_keranjang, Transaksi *t, int *total_riwayat_transaksi) {
     if (daftar_menu == NULL || keranjang == NULL || t == NULL || total_riwayat_transaksi == NULL) {
         printf("Pointer NULL.\n");

@@ -49,3 +49,16 @@ void tampilkan_menu_utama(void) {
         "===================================================\n"
     );
 }
+void menu_urutkan(const Menu daftar_menu[], int jumlah_menu) {
+    int mode;
+
+    printf(
+        "1. Termurah -> Termahal (Ascending)\n"
+        "2. Termahal -> Termurah (Descending)\n"
+    );
+
+    if ((baca_angka(&mode)) != 1 || (mode != 1 && mode != 2)) {
+        printf("Pilihan tidak valid.\n");
+    }
+
+}
