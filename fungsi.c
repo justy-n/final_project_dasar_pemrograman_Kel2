@@ -515,3 +515,12 @@ const char *buat_teks_status(StatusTransaksi stat) {
         default: return "N/A";
     }
 }
+void buat_id_transaksi(int total_riwayat_transaksi, char id_output[]) {
+    if (id_output == NULL) {
+        return;
+    }
+
+    int nomor_selanjutnya = total_riwayat_transaksi + 1;
+
+    snprintf(id_output, MAX_STRING_KODE_TRANSAKSI, "T-%03d", nomor_selanjutnya);
+}   
