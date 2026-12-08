@@ -159,3 +159,20 @@ void menu_tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailP
 
     tambah_ke_keranjang(daftar_menu, jumlah_menu, keranjang, jumlah_keranjang, kode, jumlah_porsi);
 }
+void menu_pembayaran(Menu daftar_menu[], int jumlah_menu, DetailPesanan keranjang[], int *jumlah_keranjang, Transaksi *t, int *total_riwayat_transaksi) {
+    if (*jumlah_keranjang == 0) {
+        printf("Keranjang masih kosong.\n");
+        return;
+    }
+ 
+    if (proses_pembayaran(daftar_menu, jumlah_menu, keranjang, *jumlah_keranjang, t, total_riwayat_transaksi)) {
+        printf("Status transaksi: %s\n", buat_teks_status(t->status));
+ 
+        cetak_struk(t);
+        simpan_transaksi(t);
+        simpan_detail_pesanan(t);
+        perbarui_menu(daftar_menu, jumlah_menu);
+ 
+        *jumlah_keranjang = 0;
+    }
+}
