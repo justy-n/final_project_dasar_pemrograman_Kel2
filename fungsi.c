@@ -499,3 +499,19 @@ int baca_string(char teks[], int kapasitas) {
 
     return 1;
 }
+const char *buat_teks_kategori(KategoriMenu kat) {
+    switch(kat) {
+        case MAKANAN: return "Makanan"; 
+        case MINUMAN: return "Minuman"; 
+        case LAUK: return "Lauk"; 
+        default: return "Lainnya"; 
+    }
+}
+const char *buat_teks_status(StatusTransaksi stat) {
+    switch(stat) {
+        case LUNAS: return "Lunas";
+        case BELUM_LUNAS: return "Belum lunas";
+        case BATAL: return "Dibatalkan";
+        default: return "N/A";
+    }
+}
