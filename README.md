@@ -8,9 +8,18 @@ melakukan pemesanan dan pembayaran, serta menerima ringkasan/nota hasil
 pembayaran.
 
 # FITUR
+- Menggunakan _file_ CSV sebagai medium penyimpanan utama entitas data menu, transaksi, dan detail pesanan.
 - Menampilkan semua _item_ makanan dan minuman yang tersedia dalam menu.
-- Menampilkan semua _item_ makanan dan minuman yang akan dipesan.
-- Menampilkan ...
+- Menampilkan semua _item_ makanan dan minuman yang akan dipesan dalam sebuah keranjang.
+- Menampilkan _item_ makanan dan minuman secara urut berdasarkan harga, dengan opsi secara _ascending_ maupun _descending_.
+- Menampilkan _item_ makanan atau minuman secara eksak berdasarkan _input_ kode menu.
+- Menampilkan _item_ makanan dan/atau minuman secara parsial berdasarkan _input_ nama menu.
+- Menampilkan ringkasan pemesanan dengan subtotal per _item_ dan total harga secara keseluruhan.
+- Mensimulasikan pembayaran pemesanan menggunakan uang tunai dengan penghitungan uang kembali secara otomatis.
+- Menyimpan hasil transaksi/nota pembayaran dalam _file_ nota_pembayaran.txt.
+- Menyimpan riwayat transaksi dalam _file_ transaksi.csv.
+- Menyimpan detail pemesanan dalam _file_ detail_pesanan.csv.
+- Memperbarui stok makanan dan minuman yang sudah dibeli secara otomatis dalam _file_ menu.csv.
 
 # CARA MENJALANKAN
 - Pastikan lingkungan MSYS2 (atau cukup GCC dan GDB) sudah terinstal.
@@ -21,14 +30,26 @@ pembayaran.
 # FORMAT DATA 
 - Setiap detail makanan dan minum tersimpan sebagai entri dalam menu.csv
 - Setiap detail pesanan tersimpan sebagai entri dalam detail_pesanan.csv
-- Setiap detail transaksi tersimpan sebagai entri dalam riwayat_transaksi.csv
+- Setiap detail transaksi tersimpan sebagai entri dalam transaksi.csv
 
 # STRUKTUR PROYEK
-- main.c                 : TBD
-- README.md              : deskripsi proyek
+```
+final_project_dasar_pemrograman_Kel2/             
+├── data/
+│   ├── detail_pesanan.csv
+│   ├── menu.csv
+│   └── transaksi.csv
+├── fungsi.c
+├── fungsi.h
+├── main.c
+└── nota/
+    └── nota_pembayaran.txt
+```
 
 # INSTRUKSI PENGGUNAAN
-- TBD
+- Arahkan terminal/_command prompt_ pada folder proyek.
+- Jalankan perintah gcc main.c -o main.exe.
+- Jalankan perintah .\main.exe.
 
 # REQUIREMENTS
 - MSYS2 (GCC dan GDB)
