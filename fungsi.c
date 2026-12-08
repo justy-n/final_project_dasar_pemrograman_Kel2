@@ -261,6 +261,7 @@ int tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan
     char kode_menu_hkapital[MAX_STRING_KODE_MENU];
     while (kode_menu[i] != '\0' && i < MAX_STRING_KODE_MENU - 1) {
         kode_menu_hkapital[i] = kode_menu[i];
+        i++;
     }
 
     kode_menu_hkapital[i] = '\0';
@@ -273,14 +274,14 @@ int tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan
         }
     }
 
-    if (indeks_menu == -1) {
+    if (indeks_menu == -1 || strlen(kode_menu) >= MAX_STRING_KODE_MENU) {
         printf("Menu dengan kode '%s' tidak ditemukan.\n", kode_menu);
         return 0;
     }
 
     int indeks_keranjang = -1;
     for (int i = 0; i < *jumlah_keranjang; i++) {
-        if (strcmp(keranjang[i].kode_menu, kode_menu) == 0) {
+        if (strcmp(keranjang[i].kode_menu, kode_menu_hkapital) == 0) {
             indeks_keranjang = i;
             break;
         }
@@ -318,8 +319,15 @@ int tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan
     return 1;
 }
 int ada_di_keranjang(const DetailPesanan keranjang[], int jumlah_keranjang, const char kode[]) {
+    int i = 0;
+    char kode_hkapital[MAX_STRING_KODE_MENU];
+    while (kode[i] != '\0' && i < MAX_STRING_KODE_MENU - 1) {
+        kode_hkapital[i] = kode[i];
+        i++;
+    }
+    
     for (int i = 0; i < jumlah_keranjang; i++) {
-        if ((strcmp(keranjang[i].kode_menu, kode)) == 0) {
+        if ((strcmp(keranjang[i].kode_menu, kode_hkapital)) == 0) {
             return 1;
         }
     }

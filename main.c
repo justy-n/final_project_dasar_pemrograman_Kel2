@@ -205,7 +205,7 @@ void menu_tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailP
     do {
 
         printf("Masukkan kode menu (contoh: M01 | ketik 0 jika batal): ");
-        if (!baca_string(kode, MAX_STRING_KODE_MENU) || strcmp(kode, "0") == 0) {
+        if (!baca_string(kode, MAX_STRING_TEKS) || strcmp(kode, "0") == 0) {
             return;
         }
         indeks = cari_menu_kode(daftar_menu, jumlah_menu, kode);
