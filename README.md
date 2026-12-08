@@ -1,4 +1,4 @@
-# SISTEM MANAJEMEN PEMESANAN WARTEG
+# SISTEM PEMESANAN WARTEG
 
 Program ini memungkinkan pengguna berinteraksi dengan sebuah sistem pemesanan 
 dalam sebuah warteg. Pengguna berinteraksi dengan sistem melalui terminal 
@@ -11,7 +11,7 @@ pembayaran.
 - Menggunakan _file_ CSV sebagai medium penyimpanan utama entitas data menu, transaksi, dan detail pesanan.
 - Menampilkan semua _item_ makanan dan minuman yang tersedia dalam menu.
 - Menampilkan semua _item_ makanan dan minuman yang akan dipesan dalam sebuah keranjang.
-- Menampilkan _item_ makanan dan minuman secara urut berdasarkan harga, dengan opsi secara _ascending_ maupun _descending_.
+- Menampilkan _item_ makanan dan minuman secara urut berdasarkan harga, dengan opsi secara _ascending_ atau _descending_.
 - Menampilkan _item_ makanan atau minuman secara eksak berdasarkan _input_ kode menu.
 - Menampilkan _item_ makanan dan/atau minuman secara parsial berdasarkan _input_ nama menu.
 - Menampilkan ringkasan pemesanan dengan subtotal per _item_ dan total harga secara keseluruhan.
@@ -47,9 +47,17 @@ final_project_dasar_pemrograman_Kel2/
 ```
 
 # INSTRUKSI PENGGUNAAN
-- Arahkan terminal/_command prompt_ pada folder proyek.
-- Jalankan perintah gcc main.c -o main.exe.
-- Jalankan perintah .\main.exe.
+- Jalankan program menggunakan terminal.
+- Pilih opsi menu menggunakan _input_ angka 0-7.
+- Untuk melihat menu secara keseluruhan, gunakan opsi 1.
+- Untuk melihat menu secara urut berdasarkan harganya, gunakan opsi 2. Pilih mode urutan sesuai keperluan.
+- Untuk mencari _item_ menu, gunakan opsi 3. Pilih mode pencarian sesuai keperluan.
+- Untuk melakukan pemesanan, gunakan opsi 4. Masukkan kode menu yang sesuai.
+- Untuk melihat keranjang/_item_ menu yang dipesan, gunakan opsi 5.
+- Untuk mengosongkan keranjang, gunakan opsi 6.
+- Untuk lanjut melakukan pembayaran, gunakan opsi 7. Masukkan jumlah uang yang akan dibayarkan.
+- Untuk keluar dari program, gunakan opsi 0.
+- Cek folder _nota_ untuk melihat struk bukti pembayaran.
 
 # REQUIREMENTS
 - MSYS2 (GCC dan GDB)
