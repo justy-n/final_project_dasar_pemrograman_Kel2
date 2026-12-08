@@ -1,6 +1,5 @@
 # include <stdio.h>
-# include "fungsi.c"
-# include <enums_structs.h>
+# include "enums_structs.h"
 
 // PROTOTIPE
 // Kumpulan fungsi "tampilkan"
@@ -32,6 +31,8 @@ void bersihkan_input(void);
 const char *buat_teks_kategori(KategoriMenu kat);
 const char *buat_teks_status(StatusTransaksi stat);
 void buat_id_transaksi(int total_riwayat_transaksi, char id_output[]);
+
+# include "fungsi.c"
 
 // FRANKFURT AM MAIN
 int main (void) {
