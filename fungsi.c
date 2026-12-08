@@ -1,4 +1,5 @@
 # include <stdio.h>
+# include <string.h>
 # include <enums_structs.h>
 
 /* Fungsi I/O untuk File */
@@ -440,4 +441,33 @@ void urutkan_menu_harga(Menu daftar_menu[], int jumlah_menu, int mode_urut) {
         printf("Menu berhasil diurutkan dari harga termahal -> termurah.\n");
     }
 }
+int cari_menu_kode(const Menu daftar_menu[], int jumlah_menu, const char kode_target[]) {
+    if (daftar_menu == NULL || kode_target == NULL || jumlah_menu <= 0) {
+        printf("Pointer NULL atau jumlah menu tidak valid.\n");
+        return -1; 
+    }
 
+    int indeks = 0;
+    for (indeks; indeks < jumlah_menu; indeks) {
+        if ((strcmp(daftar_menu[indeks].kode_menu, kode_target)) == 0)  {
+            return indeks;
+        }
+    }
+
+    return -1;
+}
+int cari_menu_nama(const Menu daftar_menu[], int jumlah_menu, const char nama_target[]) {
+    if (daftar_menu == NULL || nama_target == NULL || jumlah_menu <= 0) {
+        printf("Pointer NULL atau jumlah menu tidak valid.\n");
+        return -1;
+    }
+
+    int indeks = 0;
+    for (indeks; indeks < jumlah_menu; indeks++) {
+        if (strstr(daftar_menu[indeks].nama_menu, nama_target) != NULL) {
+            return indeks;
+        }
+    }
+
+    return -1;
+}
