@@ -1,14 +1,14 @@
-kode_menu, nama_menu,kategori,harga,stok
-M01,Nasi Rames,1,6000.00,20 
-M02,Nasi Goreng Warteg,1,12000.00,15 
-M03,Soto Ayam,1,15000.00,10 
-L01,Ayam Goreng Lengkuas,3,10000.00,12 
-L02,Telur Balado,3,5000.00,25 
-L03,Ikan Lele Goreng,3,8000.00,8 
-L04,Tahu Tempe Bacem,3,3000.00,30 
-L05,Cumi Asin Cabe Hijau,3,12000.00,5 
-L06,Kentang Balado,3,4000.00,0 
-D01,Es Teh Manis,2,4000.00,50 
-D02,Es Jeruk,2,5000.00,30 
-D03,Kopi Hitam,2,4000.00,20 
-D04,Air Mineral,2,3000.00,40
+kode_menu,nama_menu,kategori,harga,stok
+M01,Nasi Rames,1,6000.00,20
+M02,Nasi Goreng Warteg,1,12000.00,14
+M03,Soto Ayam,1,15000.00,10
+L01,Ayam Goreng Lengkuas,3,10000.00,12
+L02,Telur Balado,3,5000.00,25
+L03,Ikan Lele Goreng,3,8000.00,8
+L04,Tahu Tempe Bacem,3,3000.00,30
+L05,Cumi Asin Cabe Hijau,3,12000.00,5
+L06,Kentang Balado,3,4000.00,0
+D01,Es Teh Manis,2,4000.00,50
+D02,Es Jeruk,2,5000.00,29
+D03,Kopi Hitam,2,4000.00,20
+D04,Air Mineral,2,3000.00,39
