@@ -260,7 +260,7 @@ int tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan
     int i = 0;
     char kode_menu_hkapital[MAX_STRING_KODE_MENU];
     while (kode_menu[i] != '\0' && i < MAX_STRING_KODE_MENU - 1) {
-        kode_menu_hkapital[i] = kode_menu[i];
+        kode_menu_hkapital[i] = toupper(kode_menu[i]);
         i++;
     }
 
@@ -448,7 +448,7 @@ void urutkan_menu_harga(Menu daftar_menu[], int jumlah_menu, int mode_urut) {
     }
 
     for (int i = 0; i < jumlah_menu - 1; i++) {
-        for (int j = 0; j < jumlah_menu - 1 - i; i++) {
+        for (int j = 0; j < jumlah_menu - 1 - i; j++) {
             int perlu_tukar = 0;
 
             if (mode_urut == 1) {

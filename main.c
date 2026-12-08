@@ -114,7 +114,7 @@ void menu_urutkan(const Menu daftar_menu[], int jumlah_menu) {
         if (status_baca == EOF || mode_urut == 0) {
             return;
         } 
-        if (status_baca = 1 && (mode_urut != 1 && mode_urut != 2)) {
+        if (status_baca == 1 && (mode_urut != 1 && mode_urut != 2)) {
             printf("Pilihan tidak valid, silakan input ulang.\n");
         }
 
