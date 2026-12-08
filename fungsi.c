@@ -395,6 +395,16 @@ int proses_pembayaran(Menu daftar_menu[], int jumlah_menu, DetailPesanan keranja
     return 1;
 }
 
+/* Fungsi menghitung total yang harus dibayar secara rekursif */
+double hitung_total_rekursif(const DetailPesanan keranjang[], int jumlah_item) {
+    if (keranjang == NULL || jumlah_item <= 0) {
+        printf("Pointer NULL atau jumlah item pesanan tidak valid.\n");
+        return 0;
+    }
+
+    return (keranjang[jumlah_item - 1].subtotal + hitung_total_rekursif(keranjang, jumlah_item - 1));
+}
+
 /* Fungsi untuk mengurutkan dan mencari */
 void urutkan_menu_harga(Menu daftar_menu[], int jumlah_menu, int mode_urut) {
     if (daftar_menu == NULL) {
@@ -523,4 +533,4 @@ void buat_id_transaksi(int total_riwayat_transaksi, char id_output[]) {
     int nomor_selanjutnya = total_riwayat_transaksi + 1;
 
     snprintf(id_output, MAX_STRING_KODE_TRANSAKSI, "T-%03d", nomor_selanjutnya);
-}   
+}
