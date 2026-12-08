@@ -1,5 +1,6 @@
 # include <stdio.h>
 # include <string.h>
+# include <ctype.h>
 
 # include "fungsi.h"
 
@@ -555,7 +556,7 @@ int baca_string(char teks[], int kapasitas) {
     return 1;
 }
 int baca_angka(int *input) {
-    int hasil = scanf("%d", &input);
+    int hasil = scanf("%d", input);
     bersihkan_input();
     return hasil; 
 }
