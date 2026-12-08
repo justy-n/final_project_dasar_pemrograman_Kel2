@@ -60,7 +60,7 @@ int cetak_struk(const Transaksi *t);
 void tampilkan_menu(const Menu daftar_menu[], int jumlah_menu);
 void tampilkan_keranjang(const DetailPesanan keranjang[], int jumlah_keranjang);
 int tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan keranjang[], int *jumlah_keranjang, const char kode_menu[], int jumlah_porsi);
-int ada_di_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan keranjang[], int jumlah_keranjang, const char kode[]);
+int ada_di_keranjang(const DetailPesanan keranjang[], int jumlah_keranjang, const char kode[]);
 int proses_pembayaran(Menu daftar_menu[], int jumlah_menu, DetailPesanan keranjang[], int jumlah_keranjang, Transaksi *t, int *total_riwayat_transaksi);
 
 /* Fungsi menghitung total yang harus dibayar secara rekursif */

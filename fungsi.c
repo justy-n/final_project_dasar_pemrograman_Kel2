@@ -308,7 +308,7 @@ int tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan
 
     return 1;
 }
-int ada_di_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan keranjang[], int jumlah_keranjang, const char kode[]) {
+int ada_di_keranjang(const DetailPesanan keranjang[], int jumlah_keranjang, const char kode[]) {
     for (int i = 0; i < jumlah_keranjang; i++) {
         if ((strcmp(keranjang[i].kode_menu, kode)) == 0) {
             return 1;

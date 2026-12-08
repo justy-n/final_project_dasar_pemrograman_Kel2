@@ -90,14 +90,18 @@ void menu_carikan(const Menu daftar_menu[], int jumlah_menu) {
     }
 
     if (mode_pencarian == 1) {
-        printf("Masukkan nama menu yang dicari: ");            
+        printf("Masukkan nama menu yang dicari: ");
+        if(!baca_string(kata_pencarian, MAX_STRING_TEKS) == 0 || strlen(kata_pencarian) == 0) {
+            printf("Kata kunci tidak boleh kosong.\n");
+        }            
     } else {
         printf("Masukan kode menu yang dicari (contoh: M01): ");
+        if(!baca_string(kata_pencarian, MAX_STRING_KODE_MENU) == 0 || strlen(kata_pencarian) == 0) {
+            printf("Kode pencarian tidak boleh kosong.\n");
+        }
     }
 
-    if(!baca_string(kata_pencarian, MAX_STRING_TEKS) == 0 || strlen(kata_pencarian) == 0) {
-        printf("Kata kunci tidak boleh kosong.\n");
-    }
+    
 
     if (mode_pencarian == 1) {
         int indeks = 0;
@@ -125,4 +129,33 @@ void menu_carikan(const Menu daftar_menu[], int jumlah_menu) {
     } else {
         tampilkan_menu(hasil_pencarian, jumlah_hasil);
     }
+}
+void menu_tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan keranjang[], int *jumlah_keranjang) {
+    char kode[MAX_ITEM_PESANAN];
+    int jumlah_porsi;
+
+    tampilkan_menu(daftar_menu, jumlah_menu);
+    printf("Masukkan kode menu (contoh: M01): ");
+    if (!baca_string(kode, MAX_STRING_KODE_MENU)) {
+        return;
+    }
+
+    int indeks = cari_menu_kode(daftar_menu, jumlah_menu, kode);
+    if (indeks == -1) {
+        printf("Kode menu '%s' tidak ditemukan.\n", kode);
+        return;
+    }
+
+    if (*jumlah_keranjang >= MAX_ITEM_PESANAN && !ada_di_keranjang(keranjang, *jumlah_keranjang, kode)) {
+        printf("Keranjang sudah penuh (maksimal %d jenis menu berbeda).\n", MAX_ITEM_PESANAN);
+        return;
+    }
+
+    printf("Jumlah porsi '%s': ", daftar_menu[indeks].nama_menu);
+    if (baca_angka(&jumlah_porsi) != 1 || jumlah_porsi < 0) {
+        printf("Jumlah porsi tidak valid.\n");
+        return;
+    }
+
+    tambah_ke_keranjang(daftar_menu, jumlah_menu, keranjang, jumlah_keranjang, kode, jumlah_porsi);
 }
