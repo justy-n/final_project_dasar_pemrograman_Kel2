@@ -395,7 +395,7 @@ int proses_pembayaran(Menu daftar_menu[], int jumlah_menu, DetailPesanan keranja
     return 1;
 }
 
-/* Fungsi untuk mengurut dan mencari */
+/* Fungsi untuk mengurutkan dan mencari */
 void urutkan_menu_harga(Menu daftar_menu[], int jumlah_menu, int mode_urut) {
     if (daftar_menu == NULL) {
         printf("Pointer NULL.\n");
@@ -470,4 +470,32 @@ int cari_menu_nama(const Menu daftar_menu[], int jumlah_menu, const char nama_ta
     }
 
     return -1;
+}
+
+/* Fungsi helper */
+void bersihkan_input(void) {
+    int input;
+
+    while ((input = getchar()) != '\n' && input != EOF) {
+        // CLEAR
+    }
+}
+int baca_string(char teks[], int kapasitas) {
+    if (teks == NULL || kapasitas <= 0) {
+        return 0;
+    }
+
+    if (fgets(teks, kapasitas, stdin) == NULL) {
+        return 0;
+    }
+
+    size_t posisi_baris_baru = strcspn(teks, "\n");
+
+    if (teks[posisi_baris_baru] == '\n') {
+        teks[posisi_baris_baru] = '\0';
+    } else {
+        bersihkan_input();
+    }
+
+    return 1;
 }
