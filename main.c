@@ -29,6 +29,8 @@ int main (void) {
         return 1;
     }
 
+    total_riwayat_transaksi = hitung_riwayat_transaksi();
+
     do {
         tampilkan_menu_utama();
         printf("Pilih menu (0-7): ");
@@ -99,6 +101,7 @@ void tampilkan_menu_utama(void) {
 void menu_urutkan(const Menu daftar_menu[], int jumlah_menu) {
     Menu salinan_menu[MAX_MENU];
     int mode_urut;
+    int status_baca;
 
     do {
 
@@ -107,13 +110,15 @@ void menu_urutkan(const Menu daftar_menu[], int jumlah_menu) {
         "2. Termahal -> Termurah (Descending)\n"
         "Pilih jenis pengurutan (ketik 0 untuk batal): "
         );
-        if ((baca_angka(&mode_urut)) == 1 && mode_urut == 0) {
+        status_baca = baca_angka(&mode_urut);
+        if (status_baca == EOF && mode_urut == 0) {
             return;
-        } else if ((baca_angka(&mode_urut)) != 1 || (mode_urut != 1 && mode_urut != 2)) {
+        } 
+        if (status_baca = 1 && (mode_urut != 1 && mode_urut != 2)) {
             printf("Pilihan tidak valid, silakan input ulang.\n");
         }
 
-    } while ((baca_angka(&mode_urut)) != 1 || (mode_urut != 1 && mode_urut != 2));
+    } while (status_baca != 1 || (mode_urut != 1 && mode_urut != 2));
 
     for (int i = 0; i < jumlah_menu; i++) {
         salinan_menu[i] = daftar_menu[i];
@@ -140,6 +145,9 @@ void menu_carikan(const Menu daftar_menu[], int jumlah_menu) {
         status_baca = baca_angka(&mode_pencarian);
         if (status_baca == EOF || (status_baca == 1 && mode_pencarian == 0)) {
             return;
+        }
+        if (status_baca == 1 && (mode_pencarian != 1 && mode_pencarian != 2)) {
+            printf("Pilihan tidak valid, silakan input ulang.\n");
         }
 
     } while ((status_baca != 1) || (mode_pencarian != 1 && mode_pencarian != 2));
@@ -169,7 +177,7 @@ void menu_carikan(const Menu daftar_menu[], int jumlah_menu) {
 
             hasil_pencarian[jumlah_hasil] = daftar_menu[i + indeks];
             jumlah_hasil++;
-            i = i + indeks + 1;
+            i = i + indeks;
         }
     } else {
         int indeks;
@@ -187,7 +195,7 @@ void menu_carikan(const Menu daftar_menu[], int jumlah_menu) {
     }
 }
 void menu_tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan keranjang[], int *jumlah_keranjang) {
-    char kode[MAX_ITEM_PESANAN];
+    char kode[MAX_STRING_TEKS];
     int jumlah_porsi;
     int status_baca;
     int indeks;

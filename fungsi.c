@@ -257,55 +257,63 @@ int tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan
         return 0;
     }
 
-    int idx_menu = -1;
+    int i = 0;
+    char kode_menu_hkapital[MAX_STRING_KODE_MENU];
+    while (kode_menu[i] != '\0' && i < MAX_STRING_KODE_MENU - 1) {
+        kode_menu_hkapital[i] = kode_menu[i];
+    }
+
+    kode_menu_hkapital[i] = '\0';
+
+    int indeks_menu = -1;
     for (int i = 0; i < jumlah_menu; i++) {
-        if (strcmp(daftar_menu[i].kode_menu, kode_menu) == 0) {
-            idx_menu = i;
+        if (strcmp(daftar_menu[i].kode_menu, kode_menu_hkapital) == 0) {
+            indeks_menu = i;
             break;
         }
     }
 
-    if (idx_menu == -1) {
-        printf("Menu tidak ditemukan.\n", kode_menu);
+    if (indeks_menu == -1) {
+        printf("Menu dengan kode '%s' tidak ditemukan.\n", kode_menu);
         return 0;
     }
 
-    int idx_keranjang = -1;
+    int indeks_keranjang = -1;
     for (int i = 0; i < *jumlah_keranjang; i++) {
         if (strcmp(keranjang[i].kode_menu, kode_menu) == 0) {
-            idx_keranjang = i;
+            indeks_keranjang = i;
             break;
         }
     }
 
     int porsi_total_diminta = porsi;
-    if (idx_keranjang != -1) {
-        porsi_total_diminta += keranjang[idx_keranjang].jumlah_porsi;
+    if (indeks_keranjang != -1) {
+        porsi_total_diminta += keranjang[indeks_keranjang].jumlah_porsi;
     }
 
-    if (porsi_total_diminta > daftar_menu[idx_menu].stok) {
+    if (porsi_total_diminta > daftar_menu[indeks_menu].stok) {
         printf("Stok tidak cukup! Sisa stok '%s': %d porsi.\n",
-                daftar_menu[idx_menu].nama_menu, 
-                daftar_menu[idx_menu].stok);
+                daftar_menu[indeks_menu].nama_menu, 
+                daftar_menu[indeks_menu].stok);
         return 0;
     }
 
-    if (idx_keranjang != -1) {
-        keranjang[idx_keranjang].jumlah_porsi += porsi;
-        keranjang[idx_keranjang].subtotal = keranjang[idx_keranjang].jumlah_porsi * daftar_menu[idx_menu].harga;
+    if (indeks_keranjang != -1) {
+        keranjang[indeks_keranjang].jumlah_porsi += porsi;
+        keranjang[indeks_keranjang].subtotal = keranjang[indeks_keranjang].jumlah_porsi * daftar_menu[indeks_menu].harga;
     }
 
     else {
         int pos = *jumlah_keranjang;
-        strcpy(keranjang[pos].kode_menu, daftar_menu[idx_menu].kode_menu);
-        strcpy(keranjang[pos].nama_menu, daftar_menu[idx_menu].nama_menu);
+        strcpy(keranjang[pos].kode_menu, daftar_menu[indeks_menu].kode_menu);
+        strcpy(keranjang[pos].nama_menu, daftar_menu[indeks_menu].nama_menu);
         keranjang[pos].jumlah_porsi = porsi;
-        keranjang[pos].subtotal = porsi * daftar_menu[idx_menu].harga;
+        keranjang[pos].subtotal = porsi * daftar_menu[indeks_menu].harga;
 
         (*jumlah_keranjang)++;
     }
     
-    printf("Berhasil menambahkan %d porsi '%s'.\n", porsi, daftar_menu[idx_menu].nama_menu);
+    printf("Berhasil menambahkan %d porsi '%s'.\n", porsi, daftar_menu[indeks_menu].nama_menu);
 
     return 1;
 }
@@ -386,9 +394,9 @@ int proses_pembayaran(Menu daftar_menu[], int jumlah_menu, DetailPesanan keranja
     (*total_riwayat_transaksi)++;
     
     for (int i = 0; i < jumlah_keranjang; i++) {
-        int idx_menu = cari_menu_kode(daftar_menu, jumlah_menu, keranjang[i].kode_menu);
-        if (idx_menu != -1) {
-            daftar_menu[idx_menu].stok -= keranjang[i].jumlah_porsi;
+        int indeks_menu = cari_menu_kode(daftar_menu, jumlah_menu, keranjang[i].kode_menu);
+        if (indeks_menu != -1) {
+            daftar_menu[indeks_menu].stok -= keranjang[i].jumlah_porsi;
         }
     }
 
@@ -481,7 +489,7 @@ int cari_menu_kode(const Menu daftar_menu[], int jumlah_menu, const char kode_ta
     kode_hkapital[i] = '\0';
 
     int indeks = 0;
-    for (indeks; indeks < jumlah_menu; indeks++) {
+    for(indeks; indeks < jumlah_menu; indeks++) {
         if ((strcmp(daftar_menu[indeks].kode_menu, kode_hkapital)) == 0)  {
             return indeks;
         }
@@ -516,6 +524,7 @@ int cari_menu_nama(const Menu daftar_menu[], int jumlah_menu, const char nama_ta
         
         while (daftar_menu[indeks].nama_menu[j] != '\0' && j < MAX_STRING_TEKS - 1) {
             menu_hkecil[j] = tolower(daftar_menu[indeks].nama_menu[j]);
+            j++;
         }
 
         menu_hkecil[j] = '\0';
