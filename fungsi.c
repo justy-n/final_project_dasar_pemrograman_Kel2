@@ -1,6 +1,7 @@
 # include <stdio.h>
 # include <enums_structs.h>
 
+/* Fungsi I/O untuk File */
 int baca_menu(Menu daftar_menu[], int *jumlah_menu) {
     if (daftar_menu == NULL || jumlah_menu == NULL) {
         printf("Pointer NULL.\n");
@@ -176,6 +177,8 @@ int cetak_struk(const Transaksi *t) {
     printf("Bukti pembayaran berhasil dicetak sebagai file 'nota_pembayaran.txt'.\n");
     return 1;
 }
+
+/* Fungsi untuk berinteraksi dengan menu, memesan, melihat yang sudah dipesan, dan melakukan pembayaran */
 void tampilkan_menu(const Menu daftar_menu[], int jumlah_menu) {
     if (daftar_menu == NULL || jumlah_menu <= 0) {
         printf("Pointer atau jumlah menu tidak valid.\n");
@@ -390,6 +393,8 @@ int proses_pembayaran(Menu daftar_menu[], int jumlah_menu, DetailPesanan keranja
 
     return 1;
 }
+
+/* Fungsi untuk mengurut dan mencari */
 void urutkan_menu_harga(Menu daftar_menu[], int jumlah_menu, int mode_urut) {
     if (daftar_menu == NULL) {
         printf("Pointer NULL.\n");
@@ -435,3 +440,4 @@ void urutkan_menu_harga(Menu daftar_menu[], int jumlah_menu, int mode_urut) {
         printf("Menu berhasil diurutkan dari harga termahal -> termurah.\n");
     }
 }
+
