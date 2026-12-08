@@ -293,7 +293,7 @@ int tambah_ke_keranjang(const Menu daftar_menu[], int jumlah_menu, DetailPesanan
     }
 
     if (porsi_total_diminta > daftar_menu[indeks_menu].stok) {
-        printf("Stok tidak cukup! Sisa stok '%s': %d porsi.\n",
+        printf("Stok tidak cukup. Sisa stok '%s': %d porsi.\n",
                 daftar_menu[indeks_menu].nama_menu, 
                 daftar_menu[indeks_menu].stok);
         return 0;
