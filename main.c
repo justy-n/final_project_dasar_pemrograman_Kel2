@@ -50,15 +50,24 @@ void tampilkan_menu_utama(void) {
     );
 }
 void menu_urutkan(const Menu daftar_menu[], int jumlah_menu) {
-    int mode;
+    Menu salinan_menu[MAX_MENU];
+    int mode_urut;
 
     printf(
         "1. Termurah -> Termahal (Ascending)\n"
         "2. Termahal -> Termurah (Descending)\n"
     );
 
-    if ((baca_angka(&mode)) != 1 || (mode != 1 && mode != 2)) {
+    if ((baca_angka(&mode_urut)) != 1 || (mode_urut != 1 && mode_urut != 2)) {
         printf("Pilihan tidak valid.\n");
+        return;
     }
+
+    for (int i = 0; i < jumlah_menu; i++) {
+        salinan_menu[i] = daftar_menu[i];
+    }    
+
+    urutkan_menu_harga(salinan_menu, jumlah_menu, mode_urut);
+    tampilkan_menu(salinan_menu, jumlah_menu);
 
 }
