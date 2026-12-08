@@ -37,6 +37,23 @@ void buat_id_transaksi(int total_riwayat_transaksi, char id_output[]);
 // FRANKFURT AM MAIN
 int main (void) {
 
+    Menu daftar_menu[MAX_MENU];
+    int jumlah_menu = 0;
+
+    DetailPesanan keranjang[MAX_ITEM_PESANAN];
+    int jumlah_keranjang = 0;
+
+    Transaksi transaksi;
+    int total_riwayat_transaksi = 0;
+
+    int pilihan = -1;
+
+    if (!baca_menu(daftar_menu, &jumlah_menu) || jumlah_menu == 0) {
+        printf("Data menu tidak tersedia.\n");
+        return 1;
+    }
+
+    
     return 0;
 }
 
