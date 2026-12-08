@@ -111,14 +111,14 @@ void menu_urutkan(const Menu daftar_menu[], int jumlah_menu) {
         "Pilih jenis pengurutan (ketik 0 untuk batal): "
         );
         status_baca = baca_angka(&mode_urut);
-        if (status_baca == EOF || mode_urut == 0) {
+        if (status_baca == EOF || (status_baca == 1 && mode_urut == 0)) {
             return;
         } 
-        if (status_baca == 1 && (mode_urut != 1 && mode_urut != 2)) {
+        if (status_baca == 1 || (mode_urut != 1 && mode_urut != 2)) {
             printf("Pilihan tidak valid, silakan input ulang.\n");
         }
 
-    } while (status_baca != 1 && (mode_urut != 1 && mode_urut != 2));
+    } while (status_baca != 1 || (mode_urut != 1 && mode_urut != 2));
 
     for (int i = 0; i < jumlah_menu; i++) {
         salinan_menu[i] = daftar_menu[i];

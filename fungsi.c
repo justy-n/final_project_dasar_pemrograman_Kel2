@@ -524,12 +524,11 @@ int cari_menu_nama(const Menu daftar_menu[], int jumlah_menu, const char nama_ta
 
     nama_hkecil[i] = '\0';
 
-    int j = 0;
-    int indeks = 0;
+    
     char menu_hkecil[MAX_STRING_TEKS];
+    for (int indeks = 0; indeks < jumlah_menu; indeks++) {
+        int j = 0;
 
-    for (indeks; indeks < jumlah_menu; indeks++) {
-        
         while (daftar_menu[indeks].nama_menu[j] != '\0' && j < MAX_STRING_TEKS - 1) {
             menu_hkecil[j] = tolower(daftar_menu[indeks].nama_menu[j]);
             j++;
