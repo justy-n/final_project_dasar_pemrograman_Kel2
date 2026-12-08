@@ -17,7 +17,7 @@ int baca_menu(Menu daftar_menu[], int *jumlah_menu) {
         return 0;
     }
 
-    char buffer_header[8]; // Header CSV: kode_menu,nama_menu,kategori,harga,stok
+    char buffer_header[100]; // Header CSV: kode_menu,nama_menu,kategori,harga,stok
     if (fgets(buffer_header, sizeof(buffer_header), fp) == NULL) {
         printf("Berkas 'menu.csv' kosong.\n");
         fclose(fp);
@@ -57,7 +57,7 @@ int perbarui_menu(const Menu daftar_menu[], int jumlah_menu) {
         return 0;
     }
 
-    fprintf("fp", "kode_menu,nama_menu,kategori,harga,stok\n");
+    fprintf(fp, "kode_menu,nama_menu,kategori,harga,stok\n");
 
     for (int i = 0; i < jumlah_menu; i++) {
         fprintf
@@ -156,7 +156,7 @@ int cetak_struk(const Transaksi *t) {
     for (int i = 0; i < t->jumlah_item; i++) {
         double harga_satuan = t->items[i].subtotal / t->items[i].jumlah_porsi;
 
-        fprintf(fp, "%-3d %-22s %-5d Rp%-7.0f Rp%-9.2f\\n",
+        fprintf(fp, "%-3d %-22s %-5d Rp%-7.0f Rp%-9.2f\n",
             i + 1,
             t->items[i].nama_menu,
             t->items[i].jumlah_porsi,
@@ -183,7 +183,7 @@ int cetak_struk(const Transaksi *t) {
 void tampilkan_menu(const Menu daftar_menu[], int jumlah_menu) {
     if (daftar_menu == NULL || jumlah_menu <= 0) {
         printf("Pointer atau jumlah menu tidak valid.\n");
-        return 0;
+        return;
     }
 
     printf("===================================================================\n");
@@ -197,7 +197,7 @@ void tampilkan_menu(const Menu daftar_menu[], int jumlah_menu) {
             i + 1,
             daftar_menu[i].kode_menu,
             daftar_menu[i].nama_menu,
-            daftar_menu[i].kategori,
+            buat_teks_kategori(daftar_menu[i].kategori),
             daftar_menu[i].harga,
             daftar_menu[i].stok
         );
@@ -207,12 +207,11 @@ void tampilkan_menu(const Menu daftar_menu[], int jumlah_menu) {
     printf("Total Menu Tersedia: %d Item\n", jumlah_menu);
     printf("===================================================================\n");
 
-    return 1;
 }
 void tampilkan_keranjang(const DetailPesanan keranjang[], int jumlah_keranjang) {
     if (keranjang == NULL || jumlah_keranjang <= 0) {
         printf("Pointer atau jumlah keranjang tidak valid.\n");
-        return 0;
+        return;
     }
 
     double total_biaya = 0.0;
@@ -372,9 +371,9 @@ int proses_pembayaran(Menu daftar_menu[], int jumlah_menu, DetailPesanan keranja
     t->uang_kembali = bayar - t->total_bayar;
     t->status = LUNAS;
 
-    (*total_riwayat_transaksi)++;
     buat_id_transaksi(*total_riwayat_transaksi, t->id_transaksi);
-
+    (*total_riwayat_transaksi)++;
+    
     for (int i = 0; i < jumlah_keranjang; i++) {
         int idx_menu = cari_menu_kode(daftar_menu, jumlah_menu, keranjang[i].kode_menu);
         if (idx_menu != -1) {
@@ -398,7 +397,6 @@ int proses_pembayaran(Menu daftar_menu[], int jumlah_menu, DetailPesanan keranja
 /* Fungsi menghitung total yang harus dibayar secara rekursif */
 double hitung_total_rekursif(const DetailPesanan keranjang[], int jumlah_item) {
     if (keranjang == NULL || jumlah_item <= 0) {
-        printf("Pointer NULL atau jumlah item pesanan tidak valid.\n");
         return 0;
     }
 
@@ -458,7 +456,7 @@ int cari_menu_kode(const Menu daftar_menu[], int jumlah_menu, const char kode_ta
     }
 
     int indeks = 0;
-    for (indeks; indeks < jumlah_menu; indeks) {
+    for (indeks; indeks < jumlah_menu; indeks++) {
         if ((strcmp(daftar_menu[indeks].kode_menu, kode_target)) == 0)  {
             return indeks;
         }
