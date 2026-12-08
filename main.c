@@ -20,7 +20,7 @@ double hitung_total_rekursif(const DetailPesanan keranjang[], int jumlah_item);
 
 // IO File .csv
 int baca_menu(Menu daftar_menu[], int *jumlah_menu);
-int perbaharui_menu(const Menu daftar_menu[], int jumlah_menu);
+int perbarui_menu(const Menu daftar_menu[], int jumlah_menu);
 int simpan_transaksi(const Transaksi *t);
 int simpan_detail_pesanan(const Transaksi *t);
 int cetak_struk(const Transaksi *t);
@@ -36,7 +36,7 @@ void buat_id_transaksi(int total_riwayat_transaksi, char id_output[]);
 
 // FRANKFURT AM MAIN
 int main (void) {
-
+    
     Menu daftar_menu[MAX_MENU];
     int jumlah_menu = 0;
 
@@ -53,7 +53,7 @@ int main (void) {
         return 1;
     }
 
-    
+
     return 0;
 }
 

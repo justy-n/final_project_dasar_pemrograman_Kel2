@@ -455,9 +455,14 @@ int cari_menu_kode(const Menu daftar_menu[], int jumlah_menu, const char kode_ta
         return -1; 
     }
 
+    char kode_hkapital[strlen(kode_target)];
+    for (int i = 0; kode_target[i] != '\0'; i++) {
+        kode_hkapital[i] = toupper(kode_target[i]);
+    }
+
     int indeks = 0;
     for (indeks; indeks < jumlah_menu; indeks++) {
-        if ((strcmp(daftar_menu[indeks].kode_menu, kode_target)) == 0)  {
+        if ((strcmp(daftar_menu[indeks].kode_menu, kode_hkapital)) == 0)  {
             return indeks;
         }
     }
@@ -469,10 +474,30 @@ int cari_menu_nama(const Menu daftar_menu[], int jumlah_menu, const char nama_ta
         printf("Pointer NULL atau jumlah menu tidak valid.\n");
         return -1;
     }
+    
+    char nama_hkecil[MAX_STRING_TEKS];
 
+    int i = 0;
+    while (nama_target[i] != '\0' && i < MAX_STRING_TEKS - 1) {
+        nama_hkecil[i] = tolower(nama_target[i]);
+        i++;
+    }
+
+    nama_hkecil[i] = '\0';
+
+    int j = 0;
     int indeks = 0;
+    char menu_hkecil[MAX_STRING_TEKS];
+
     for (indeks; indeks < jumlah_menu; indeks++) {
-        if (strstr(daftar_menu[indeks].nama_menu, nama_target) != NULL) {
+        
+        while (daftar_menu[indeks].nama_menu[j] != '\0' && j < MAX_STRING_TEKS - 1) {
+            menu_hkecil[j] = tolower(daftar_menu[indeks].nama_menu[j]);
+        }
+
+        menu_hkecil[j] = '\0';
+        
+        if (strstr(menu_hkecil, nama_hkecil) != NULL) {
             return indeks;
         }
     }
