@@ -146,7 +146,7 @@ void menu_carikan(const Menu daftar_menu[], int jumlah_menu) {
         if (status_baca == EOF || (status_baca == 1 && mode_pencarian == 0)) {
             return;
         }
-        if (status_baca == 1 && (mode_pencarian != 1 && mode_pencarian != 2)) {
+        if (status_baca != 1 && (mode_pencarian != 1 && mode_pencarian != 2)) {
             printf("Pilihan tidak valid, silakan input ulang.\n");
         }
 
